@@ -1,0 +1,16 @@
+[Unit]
+Description=openMic: processamento do microfone
+After=pipewire.service wireplumber.service
+
+[Service]
+Type=exec
+ExecStart="@BINDIR@/openmicd"
+Restart=on-failure
+RestartSec=2
+Slice=session.slice
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+SystemCallArchitectures=native
+
+[Install]
+WantedBy=default.target

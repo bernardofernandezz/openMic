@@ -1,0 +1,33 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/daemon", "crates/cli", "crates/gui"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+rust-version = "1.92"
+repository = "https://github.com/bernardofernandezz/openMic"
+
+[workspace.dependencies]
+gtk4 = { version = "0.11", features = ["v4_16"] }
+libadwaita = { version = "0.9", features = ["v1_6"] }
+async-channel = "2"
+openmic-core = { path = "crates/core" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+anyhow = "1"
+log = "0.4"
+realfft = "3.5"
+rtrb = "0.3"
+
+[profile.release]
+lto = "thin"
+codegen-units = 4
+strip = true
+
+# The DSP is unusable unoptimised in real time, even while developing.
+[profile.dev.package.rustfft]
+opt-level = 2
+[profile.dev.package.openmic-core]
+opt-level = 2

@@ -1,0 +1,425 @@
+/* openMic: a calm instrument panel where colour means something.
+ *
+ * Orange (accent) marks what was selected or shaped. Green, amber and red
+ * belong to the signal: healthy, pushed, muted or clipping. Everything else
+ * is neutral.
+ *
+ * Colours come from theme.rs as variables (--fs-*). Rhythm: 8 px.
+ * Radii: 14 cards and dialogs, 10 buttons, fields, wells and troughs,
+ * 4 meters and gauges; 7 for a chip inside a trough, 999 for pills. */
+
+/* ================================================================ tokens use */
+
+window, dialog { font-feature-settings: "tnum" 1; }
+
+.content { padding: 16px 24px 32px 24px; }
+.content.tiny { padding: 12px 12px 24px 12px; }
+
+.panel {
+  background: var(--card-bg-color);
+  border: 1px solid var(--fs-line);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--fs-panel-shadow);
+}
+.content.tiny .panel { padding: 14px; }
+
+/* ====================================================================== type */
+
+.section-title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.card-title { font-size: 15px; font-weight: 700; }
+.body-text { font-size: 15px; }
+.param-strong { font-size: 14px; font-weight: 600; }
+.param-name { font-size: 13px; color: var(--window-fg-color); }
+.caption-muted { font-size: 13px; color: var(--fs-muted); }
+.readout { font-size: 13px; font-weight: 600; }
+.meter-name { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; color: var(--fs-muted); }
+.group-heading { font-size: 13px; font-weight: 700; color: var(--fs-muted); }
+
+.accent { color: var(--accent-color); }
+.good-text { color: var(--fs-good); }
+.warn-text { color: var(--fs-warn); }
+.danger-text { color: var(--destructive-color); }
+
+/* =================================================================== buttons */
+
+button {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: background-color 120ms, border-color 120ms, color 120ms, box-shadow 120ms;
+}
+.content button, .dialog-page button {
+  background: var(--fs-raised);
+  border: 1px solid var(--fs-line);
+  color: var(--window-fg-color);
+  box-shadow: none;
+}
+.content button { font-size: 13px; min-height: 22px; padding: 4px 14px; }
+.content button.image-button { padding: 4px 8px; }
+.content button:hover, .dialog-page button:hover { border-color: var(--fs-line-strong); }
+.content button.flat { background: none; border-color: transparent; }
+.content button.flat:hover { background: var(--fs-raised); }
+
+/* The next action, without competing with what is selected. */
+.content button.tinted, .dialog-page button.tinted {
+  background: alpha(var(--accent-bg-color), 0.14);
+  border: 1px solid alpha(var(--accent-color), 0.35);
+  color: var(--accent-color);
+}
+.content button.tinted:hover, .dialog-page button.tinted:hover {
+  background: alpha(var(--accent-bg-color), 0.22);
+  border-color: alpha(var(--accent-color), 0.5);
+}
+
+/* Solid orange: the one primary button of a dialog. */
+button.suggested-action, .content button.suggested-action, .dialog-page button.suggested-action {
+  background: var(--accent-bg-color);
+  border-color: var(--accent-bg-color);
+  color: var(--accent-fg-color);
+  box-shadow: none;
+}
+button.suggested-action:hover { filter: brightness(1.07); }
+
+.content dropdown > button { padding: 4px 10px; font-weight: 500; }
+.content button.recording { color: var(--destructive-color); }
+
+.content button.disclosure {
+  background: none;
+  box-shadow: none;
+  border: none;
+  padding: 4px 8px;
+  margin: 8px 0 -8px -8px;
+  font-size: 13px;
+  color: var(--fs-muted);
+  min-height: 24px;
+}
+.content button.disclosure:hover { color: var(--window-fg-color); background: var(--fs-raised); }
+.disclosure image { transition: transform 160ms; }
+.disclosure:checked image { transform: rotate(180deg); }
+
+switch { min-height: 22px; }
+switch:checked { background: var(--accent-bg-color); }
+
+/* ================================================================= segmented */
+/* A trough with a raised chip for the chosen side: 32 px, like a dropdown. */
+
+.content .linked, .dialog-page .linked {
+  background: var(--fs-well);
+  border: 1px solid var(--fs-line);
+  border-radius: 10px;
+  padding: 3px;
+}
+.content .linked > button, .dialog-page .linked > button {
+  background: none;
+  border: none;
+  border-radius: 7px;
+  box-shadow: none;
+  color: var(--fs-muted);
+  min-height: 24px;
+  padding: 0 12px;
+}
+.content .linked > button:hover, .dialog-page .linked > button:hover {
+  color: var(--window-fg-color);
+}
+.content .linked > button:checked, .dialog-page .linked > button:checked {
+  background: var(--fs-chip-bg);
+  color: var(--window-fg-color);
+  box-shadow: 0 1px 2px alpha(black, 0.25), 0 0 0 1px var(--fs-line);
+}
+
+/* ===================================================================== chips */
+/* Live states: a dot and a word. */
+
+.chip {
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.chip .dot {
+  min-width: 6px;
+  min-height: 6px;
+  border-radius: 999px;
+  background: currentColor;
+}
+.chip.good { color: var(--fs-good); background: alpha(var(--fs-good), 0.12); }
+.chip.warn { color: var(--fs-warn); background: alpha(var(--fs-warn), 0.14); }
+.chip.danger { color: var(--destructive-color); background: alpha(var(--destructive-color), 0.14); }
+.chip.neutral { color: var(--fs-muted); background: var(--fs-raised); }
+
+.badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--accent-color);
+  color: var(--accent-color);
+}
+.badge.danger { border-color: var(--destructive-color); color: var(--destructive-color); }
+
+/* ==================================================================== header */
+
+headerbar { border-bottom: 1px solid var(--fs-line); box-shadow: none; min-height: 48px; }
+dialog headerbar { border-bottom: none; }
+
+.mic-picker > button { padding: 4px 10px; }
+.mic-list { background: none; }
+.mic-list > row { padding: 8px 12px; border-radius: 10px; }
+
+/* Muted stays in sight wherever the page is scrolled to. */
+headerbar button.header-mute {
+  background: var(--destructive-bg-color);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 2px 10px 2px 8px;
+  min-height: 24px;
+  font-weight: 700;
+  box-shadow: none;
+}
+headerbar button.header-mute:hover { filter: brightness(1.08); }
+headerbar button.header-mute:active { filter: brightness(0.94); }
+
+/* =================================================================== presets */
+
+.pill {
+  border-radius: 999px;
+  background: var(--card-bg-color);
+  border: 1px solid var(--fs-line-strong);
+}
+.content .pill > button {
+  border-radius: 999px;
+  background: none;
+  border: none;
+  padding: 4px 14px;
+}
+.content .pill > button.pill-button:hover { background: var(--fs-raised); }
+.content .pill > button.pill-delete {
+  padding: 0;
+  min-width: 24px;
+  min-height: 24px;
+  margin: 2px 4px 2px -8px;
+  -gtk-icon-size: 12px;
+  color: var(--fs-muted);
+}
+.content .pill > button.pill-delete:hover { background: var(--fs-raised); color: var(--window-fg-color); }
+.pill.active { background: var(--accent-bg-color); border-color: var(--accent-bg-color); }
+.content .pill.active > button { color: var(--accent-fg-color); }
+.content .pill.active > button:hover { background: alpha(var(--accent-fg-color), 0.12); color: var(--accent-fg-color); }
+.pill.active:disabled { opacity: 0.6; }
+.pill.modified { background: none; }
+.content .pill.modified > button, .content .pill.modified > button:hover { color: var(--accent-color); }
+
+/* A pill that only says what is on: same size as a button pill. */
+.pill.status { padding: 4px 14px; min-height: 22px; color: var(--accent-fg-color); font-size: 13px; font-weight: 600; }
+
+.content button.discard { color: var(--fs-muted); font-weight: 600; padding: 2px 8px; min-height: 20px; }
+.content button.discard:hover { color: var(--window-fg-color); }
+
+/* ==================================================================== values */
+
+/* The handle overhangs its track, so that tracks line up with the labels. */
+openmic-slider { margin: 0 -6px; }
+.value-field {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: none;
+  margin-right: -7px;
+}
+.value-field:hover { border-color: var(--fs-line-strong); }
+.value-field:focus-within, .value-field:focus { border-color: var(--accent-color); background: var(--fs-well); }
+.value-field:disabled { opacity: 0.45; }
+.value-field.boxed {
+  background: var(--fs-well);
+  border-color: var(--fs-line-strong);
+  border-radius: 8px;
+  padding: 5px 8px;
+  margin-right: 0;
+}
+.value-field.boxed:focus { border-color: var(--accent-color); }
+
+.band-editor > * { min-height: 32px; }
+
+.clipped { color: var(--destructive-color); font-size: 13px; font-weight: 700; }
+
+/* ==================================================================== states */
+
+/* Processing off: neutral grey, never a dimmed orange. */
+.bypassed { filter: grayscale(1) opacity(0.55); }
+/* Still works, does not matter yet. */
+
+/* The picture at the top of a status page. */
+.status-badge {
+  min-width: 112px;
+  min-height: 112px;
+  border-radius: 999px;
+  background: alpha(var(--accent-bg-color), 0.12);
+  color: var(--accent-color);
+}
+.status-badge.danger {
+  background: alpha(var(--destructive-color), 0.12);
+  color: var(--destructive-color);
+}
+
+.callout {
+  background: alpha(var(--accent-bg-color), 0.08);
+  border: 1px solid alpha(var(--accent-color), 0.30);
+  border-radius: 10px;
+  box-shadow: inset 3px 0 0 var(--accent-color);
+  padding: 12px 16px;
+}
+
+.notice {
+  border-radius: 10px;
+  border: 1px solid var(--fs-line-strong);
+  padding: 10px 10px 10px 16px;
+  font-size: 14px;
+}
+
+/* =================================================================== dialogs */
+
+.dialog-page { padding: 8px 24px 24px 24px; }
+.dialog-page .group-heading { margin: 16px 0 4px 0; }
+.dialog-page .group-heading:first-child { margin-top: 4px; }
+.step { color: var(--accent-color); font-weight: 700; }
+.countdown { font-size: 56px; font-weight: 700; }
+.sentence {
+  font-size: 18px;
+  line-height: 1.5;
+  padding: 16px;
+  border-radius: 10px;
+  background: var(--fs-well);
+  border: 1px solid var(--fs-line);
+}
+.finding-row { padding: 9px 0; border-bottom: 1px solid var(--fs-line); }
+.finding-row:last-child { border-bottom: none; }
+.finding { font-size: 15px; }
+.number {
+  min-width: 28px;
+  min-height: 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  background: alpha(var(--accent-bg-color), 0.15);
+  color: var(--accent-color);
+}
+progressbar > trough { min-height: 6px; border-radius: 3px; background: var(--fs-line-strong); }
+progressbar > trough > progress { min-height: 6px; border-radius: 3px; background: var(--accent-bg-color); }
+
+/* A key drawn like the keycaps of gtk::ShortcutLabel. */
+label.keycap {
+  min-width: 20px;
+  min-height: 25px;
+  padding: 2px 8px 0 8px;
+  border-radius: 6px;
+  font-size: smaller;
+  background: var(--fs-raised);
+  color: var(--window-fg-color);
+  box-shadow: inset 0 -3px alpha(black, 0.12), inset 0 0 0 1px var(--fs-line-strong);
+}
+
+/* =========================================================== P2 top area */
+
+/* Mute: a 64 px tile. A green ring while the voice goes out, red when not. */
+.content button.mute {
+  min-width: 64px;
+  min-height: 64px;
+  padding: 0;
+  border-radius: 18px;
+  border: none;
+  background: var(--fs-raised);
+  box-shadow: inset 0 0 0 2px alpha(var(--fs-good), 0.5);
+}
+.content button.mute label { font-size: 11px; font-weight: 700; }
+.content button.mute:hover { box-shadow: inset 0 0 0 2px alpha(var(--fs-good), 0.85); }
+.content button.mute:disabled { box-shadow: inset 0 0 0 2px var(--fs-line-strong); }
+.content button.mute.muted {
+  background: var(--destructive-bg-color);
+  color: #ffffff;
+  box-shadow: none;
+}
+.content button.mute.muted:hover { filter: brightness(1.08); }
+.content button.mute.muted:active { filter: brightness(0.94); }
+
+/* The two halves of the listening card. */
+.content separator.split { background: var(--fs-line); min-height: 1px; min-width: 1px; }
+.content separator.split.horizontal { margin: 6px 0; }
+.content separator.split.vertical { margin: 0 16px; }
+
+/* Voice test. */
+.rec-dot {
+  min-width: 8px;
+  min-height: 8px;
+  border-radius: 999px;
+  background: var(--fs-danger);
+  animation: rec-pulse 1s ease-in-out infinite alternate;
+}
+@keyframes rec-pulse { from { opacity: 1; } to { opacity: 0.35; } }
+progressbar.take { margin-top: 6px; }
+progressbar.thin > trough { min-height: 4px; min-width: 40px; border-radius: 2px; background: var(--fs-line-strong); }
+progressbar.thin > trough > progress { min-height: 4px; border-radius: 2px; background: var(--accent-bg-color); }
+progressbar.thin.danger > trough > progress { background: var(--fs-danger); }
+
+/* Processing off: sticky under the header. */
+banner.bypass-banner > revealer > widget {
+  background: alpha(var(--accent-bg-color), 0.12);
+  color: var(--window-fg-color);
+  box-shadow: inset 0 -1px var(--fs-line);
+}
+
+/* Status pages. */
+.status { margin: 32px 24px; }
+.status .status-badge { margin-bottom: 12px; }
+.status .body-text.caption-muted { font-size: 15px; }
+.status .status-actions { margin-top: 12px; }
+.status .callout.command { padding: 8px 8px 8px 16px; }
+.status .callout.command label.monospace { font-size: 13px; }
+
+/* ========================================================== P3 equalizer */
+
+/* The band editor is the graph's inspector: a divider, then the band's
+ * number drawn exactly like its handle, then three equal fields. */
+.band-editor { margin-top: 2px; padding-top: 12px; border-top: 1px solid var(--fs-line); }
+.band-chip {
+  min-width: 22px;
+  min-height: 22px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--accent-bg-color);
+  color: var(--accent-fg-color);
+  font-size: 11px;
+  font-weight: 700;
+}
+.band-chip.off { background: var(--fs-muted); color: var(--fs-well); }
+.band-editor .value-field.boxed { min-width: 84px; }
+
+/* ================================================== P4 modules / dialogs */
+
+/* Effects: cards hug their content; "Mais ajustes" sits right under the
+ * last control (its 12 px come from the widget, not from here). */
+.content .module-card button.disclosure { margin-top: 0; }
+.module-card .live-value.zero { color: var(--fs-muted); font-weight: 600; }
+
+/* Calibration. The intro is a centred composition. */
+.dialog-page .status-badge.cal-badge { min-width: 96px; min-height: 96px; margin: 4px 0 4px 0; }
+.cal-intro .cal-steps { margin-top: 4px; }
+.cal-meter { margin-top: 4px; }
+.cal-hint { font-weight: 600; }
+.cal-progress { margin-top: 4px; }
+.cal-gain { margin-top: 4px; }
+
+/* Results: the verdict first, then what changed. */
+.cal-summary { padding-bottom: 12px; border-bottom: 1px solid var(--fs-line); }
+.verdict { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+.verdict-badge { min-width: 52px; min-height: 52px; border-radius: 999px; }
+.verdict-badge.good { background: alpha(var(--fs-good), 0.14); color: var(--fs-good); }
+.verdict-badge.warn { background: alpha(var(--fs-warn), 0.16); color: var(--fs-warn); }
+.verdict-badge.danger { background: alpha(var(--fs-danger), 0.14); color: var(--fs-danger); }
+.finding-old { font-size: 15px; font-weight: 600; }
+
+/* The preset row's "Ajuste automático" pill shares the .status class with
+ * the status pages; it must not take their margins. */
+.pill.status { margin: 0; }
+.cal-intro .body-text { font-size: 15px; }

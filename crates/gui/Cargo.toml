@@ -1,0 +1,22 @@
+[package]
+name = "openmic-gui"
+description = "openMic: control app for USB microphones, with FIFINE support first"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "openmic"
+path = "src/main.rs"
+
+[dependencies]
+openmic-core.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+log.workspace = true
+env_logger = "0.11"
+gtk4.workspace = true
+libadwaita.workspace = true
+async-channel.workspace = true

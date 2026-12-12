@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=openMic
+GenericName=Controle do microfone
+Comment=Equalizador, redução de ruído e ajustes do seu microfone
+Exec=openmic
+Icon=io.github.bernardofernandezz.OpenMic
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;GTK;
+Keywords=fifine;microfone;mic;equalizador;ruído;noise;eq;
+StartupNotify=true
